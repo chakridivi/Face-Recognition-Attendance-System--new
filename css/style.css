@@ -1,0 +1,188 @@
+/* General body and container styling */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', 'Roboto', Arial, sans-serif;
+  background: linear-gradient(120deg, #e0eafc 0%, #cfdef3 100%);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.container {
+  background: #fff;
+  padding: 40px 32px;
+  border-radius: 16px;
+  box-shadow: 0 6px 32px rgba(44, 62, 80, 0.08), 0 1.5px 6px rgba(44, 62, 80, 0.04);
+  width: 100%;
+  max-width: 900px;
+  text-align: center;
+  overflow-x: auto;
+}
+
+/* Headings */
+h1 {
+  margin-bottom: 18px;
+  color: #2c3e50;
+  font-size: 2rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+p {
+  margin-bottom: 30px;
+  color: #555;
+  font-size: 1rem;
+}
+
+/* Form inputs */
+form input[type="text"],
+form input[type="email"],
+form input[type="password"],
+form select {
+  width: 92%;
+  padding: 12px 10px;
+  margin: 8px 0 18px 0;
+  border: 1px solid #dbeafe;
+  border-radius: 7px;
+  background: #f8fafc;
+  font-size: 1rem;
+  transition: border 0.2s;
+  outline: none;
+}
+
+form input[type="text"]:focus,
+form input[type="email"]:focus,
+form input[type="password"]:focus,
+form select:focus {
+  border: 1.5px solid #3498db;
+  background: #f0f7ff;
+}
+
+/* Buttons */
+.btn,
+button {
+  display: inline-block;
+  padding: 12px 0;
+  width: 100%;
+  background: #3498db;
+  color: #fff;
+  font-size: 1.08rem;
+  font-weight: 500;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-top: 8px;
+  transition: background 0.3s, box-shadow 0.2s;
+  box-shadow: 0 2px 8px rgba(52, 152, 219, 0.08);
+  text-decoration: none;
+}
+
+.btn:hover,
+.btn:focus,
+button:hover,
+button:focus {
+  background: #217dbb;
+  box-shadow: 0 4px 16px rgba(52, 152, 219, 0.13);
+}
+
+/* Table styling */
+table {
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto 20px auto;
+  border-collapse: collapse;
+  table-layout: auto;
+  background: #fff;
+}
+
+th,
+td {
+  padding: 10px 8px;
+  text-align: center;
+  border: 1px solid #ccc;
+  font-size: 16px;
+  word-break: break-word;
+}
+
+th {
+  background: #f0f0f0;
+  font-weight: bold;
+}
+
+tr:nth-child(even) {
+  background: #f3f8fc;
+}
+
+tr:hover {
+  background: #eaf6ff;
+}
+
+td:last-child {
+  text-align: center;
+}
+
+/* Action buttons in tables */
+button {
+  padding: 7px 16px;
+  margin: 2px 2px;
+  border: none;
+  border-radius: 6px;
+  background: #3498db;
+  color: #fff;
+  font-size: 0.97rem;
+  cursor: pointer;
+  transition: background 0.2s;
+  display: inline-block;
+  min-width: 60px;
+}
+
+button:hover {
+  background: #217dbb;
+}
+
+/* Remove underline from all links */
+a,
+a:visited,
+a:hover,
+a:active,
+a:focus {
+  text-decoration: none;
+}
+
+/* Error message styling */
+#errorMsg {
+  color: #e74c3c;
+  margin-top: 10px;
+  font-size: 0.98rem;
+}
+
+/* Responsive design */
+@media (max-width: 700px) {
+  .container {
+    padding: 18px 6px;
+    max-width: 98vw;
+    overflow-x: auto;
+  }
+
+  table,
+  th,
+  td {
+    font-size: 0.97rem;
+    min-width: 300px;
+  }
+}
+
+@media (max-width: 800px) {
+
+  table,
+  thead,
+  tbody,
+  th,
+  td,
+  tr {
+    font-size: 13px;
+    padding: 6px 4px;
+  }
+}

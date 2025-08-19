@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>All Attendance</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    window.onload = function () {
+      const allAttendance = JSON.parse(localStorage.getItem('allAttendance')) || [];
+      const tableBody = document.getElementById('attendanceTableBody');
+      tableBody.innerHTML = "";
+      allAttendance.forEach((a, i) => {
+        const row = document.createElement('tr');
+        row.innerHTML = `
+          <td>${a.name}</td>
+          <td>${a.roll}</td>
+          <td>${a.section}</td>
+          <td>${a.date}</td>
+          <td>${a.time}</td>
+        `;
+        tableBody.appendChild(row);
+      });
+    }
+  </script>
+</head>
+
+<body>
+  <div class="container">
+    <h1>All Attendance Records</h1>
+    <table border="1">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Roll</th>
+          <th>Section</th>
+          <th>Date</th>
+          <th>Time</th>
+        </tr>
+      </thead>
+      <tbody id="attendanceTableBody"></tbody>
+    </table>
+  </div>
+</body>
+
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Student Dashboard</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    function markAttendance() {
+      const student = JSON.parse(localStorage.getItem('loggedInStudent'));
+      if (!student) {
+        alert("No student logged in!");
+        return;
+      }
+
+      const today = new Date().toISOString().slice(0, 10); // YYYY-MM-DD
+      let allAttendance = JSON.parse(localStorage.getItem('allAttendance')) || [];
+
+      // Check if attendance already exists for this student today
+      const alreadyMarked = allAttendance.some(a => a.roll === student.roll && a.date === today);
+      if (alreadyMarked) {
+        alert("Attendance already marked for today!");
+        window.location.href = "index.html";
+        return;
+      }
+
+      const time = new Date().toLocaleTimeString();
+
+      // Attendance record
+      const attendance = {
+        name: student.name,
+        roll: student.roll,
+        section: student.section,
+        date: today,
+        time: time
+      };
+
+      // Save to allAttendance
+      allAttendance.push(attendance);
+      localStorage.setItem('allAttendance', JSON.stringify(allAttendance));
+
+      // Save to todayAttendance
+      let todayAttendance = JSON.parse(localStorage.getItem('todayAttendance')) || [];
+      todayAttendance.push(attendance);
+      localStorage.setItem('todayAttendance', JSON.stringify(todayAttendance));
+
+      // Alert + redirect after OK
+      alert("Face attendance marked successfully!");
+      setTimeout(() => {
+        window.location.href = "index.html";
+      }, 0);
+    }
+  </script>
+</head>
+
+<body>
+  <div class="container">
+    <h1>Welcome, <span id="studentName"></span></h1>
+    <p>Mark your attendance using the face scanner below.</p>
+
+    <video id="camera" width="320" height="240" autoplay></video><br><br>
+    <button class="btn" onclick="markAttendance()">Start Face Scan</button>
+
+    <p id="status">Waiting for face scan...</p>
+    <a href="index.html" class="btn">🚪 Logout</a>
+
+    <script>
+      const video = document.getElementById('camera');
+      navigator.mediaDevices.getUserMedia({ video: true })
+        .then(stream => video.srcObject = stream)
+        .catch(err => console.error("Camera access denied.", err));
+
+      // Display student name
+      const student = JSON.parse(localStorage.getItem('loggedInStudent'));
+      if (student) {
+        document.getElementById('studentName').textContent = student.name;
+      }
+    </script>
+  </div>
+</body>
+
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>View Students</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    function loadStudents() {
+      const studentList = JSON.parse(localStorage.getItem('studentList')) || [];
+      const tableBody = document.getElementById('studentTableBody');
+      tableBody.innerHTML = "";
+      studentList.forEach((student, index) => {
+        const row = document.createElement('tr');
+        row.innerHTML = `
+          <td>${student.name}</td>
+          <td>${student.roll}</td>
+          <td>${student.department}</td>
+          <td>${student.section}</td>
+          <td>${student.phone}</td>
+          <td>
+            <button type="button" onclick="editStudent(${index})">Edit</button>
+            <button type="button" onclick="deleteStudent(${index})" style="margin-left:5px;">Delete</button>
+          </td>
+        `;
+        tableBody.appendChild(row);
+      });
+    }
+
+    function deleteStudent(index) {
+      let studentList = JSON.parse(localStorage.getItem('studentList')) || [];
+      if (confirm("Are you sure you want to delete this student?")) {
+        studentList.splice(index, 1);
+        localStorage.setItem('studentList', JSON.stringify(studentList));
+        loadStudents();
+      }
+    }
+
+    function editStudent(index) {
+      let studentList = JSON.parse(localStorage.getItem('studentList')) || [];
+      const student = studentList[index];
+      const name = prompt("Edit Name:", student.name);
+      if (name === null) return;
+      const roll = prompt("Edit Roll Number:", student.roll);
+      if (roll === null) return;
+      const department = prompt("Edit Department:", student.department);
+      if (department === null) return;
+      const section = prompt("Edit Section:", student.section);
+      if (section === null) return;
+      const phone = prompt("Edit Phone Number:", student.phone);
+      if (phone === null) return;
+      studentList[index] = { ...student, name, roll, department, section, phone };
+      localStorage.setItem('studentList', JSON.stringify(studentList));
+      loadStudents();
+    }
+
+    window.onload = loadStudents;
+  </script>
+</head>
+
+<body>
+  <div class="container">
+    <h1>Registered Students</h1>
+    <table border="1">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Roll Number</th>
+          <th>Department</th>
+          <th>Section</th>
+          <th>Phone</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="studentTableBody">
+        <!-- Student data will be inserted here -->
+      </tbody>
+    </table>
+
+    <a href="admin_dashboard.html" class="btn">⬅ Back to Dashboard</a>
+  </div>
+</body>
+
+</html>

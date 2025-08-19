@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Add Student</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    function saveStudentData(event) {
+      event.preventDefault();
+      const student = {
+        name: document.querySelector('input[name="name"]').value,
+        roll: document.querySelector('input[name="roll"]').value,
+        department: document.querySelector('select[name="department"]').value,
+        section: document.querySelector('select[name="section"]').value,
+        phone: document.querySelector('input[name="phone"]').value,
+        password: document.querySelector('input[name="password"]').value
+      };
+      let studentList = JSON.parse(localStorage.getItem('studentList')) || [];
+      studentList.push(student);
+      localStorage.setItem('studentList', JSON.stringify(studentList));
+      alert("Student added successfully!");
+      window.location.href = "view_students.html";
+    }
+  </script>
+</head>
+
+<body>
+  <div class="container">
+    <h1>Add Student</h1>
+    <form onsubmit="saveStudentData(event)">
+      <input type="text" name="name" placeholder="Full Name" required><br><br>
+      <input type="text" name="roll" placeholder="Roll Number" required><br><br>
+      <select name="department" required>
+        <option value="">Select Department</option>
+        <option value="CSE">Computer Science Engineering</option>
+        <option value="ECE">Electronics and Communication Engineering</option>
+        <option value="EEE">Electrical and Electronics Engineering</option>
+        <option value="MECH">Mechanical Engineering</option>
+        <option value="CIVIL">Civil Engineering</option>
+        <option value="IT">Information Technology</option>
+        <option value="CHEM">Chemical Engineering</option>
+        <option value="BIOTECH">Biotechnology</option>
+        <option value="AERO">Aeronautical Engineering</option>
+        <option value="AUTO">Automobile Engineering</option>
+        <!-- Add more branches as needed -->
+      </select><br><br>
+      <select name="section" required>
+        <option value="">Select Section</option>
+        <option value="A">Section A</option>
+        <option value="B">Section B</option>
+        <option value="C">Section C</option>
+      </select><br><br>
+      <input type="text" name="phone" placeholder="Phone Number" required ><br><br>
+      <input type="password" name="password" placeholder="Set Password" required><br><br>
+      <button class="btn" type="submit">Add Student</button>
+    </form>
+  </div>
+</body>
+
+</html>

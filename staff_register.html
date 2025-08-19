@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Staff Registration</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    function saveStaffData(event) {
+      event.preventDefault();
+      const staff = {
+        name: document.querySelector('input[name="name"]').value,
+        email: document.querySelector('input[name="email"]').value,
+        password: document.querySelector('input[name="password"]').value,
+        department: document.querySelector('select[name="department"]').value,
+        section: document.querySelector('select[name="section"]').value
+      };
+      let staffList = JSON.parse(localStorage.getItem('staffList')) || [];
+      staffList.push(staff);
+      localStorage.setItem('staffList', JSON.stringify(staffList));
+      alert("Staff added successfully!");
+      window.location.href = "admin_dashboard.html";
+    }
+  </script>
+</head>
+
+<body>
+  <div class="container">
+    <h1>Staff Registration</h1>
+    <form onsubmit="saveStaffData(event)">
+      <input type="text" name="name" placeholder="Full Name" required><br><br>
+      <input type="email" name="email" placeholder="Email" required><br><br>
+      <input type="password" name="password" placeholder="Password" required><br><br>
+      <select name="department" required>
+        <option value="">Select Department</option>
+        <option value="CSE">Computer Science Engineering</option>
+        <option value="ECE">Electronics and Communication Engineering</option>
+        <option value="EEE">Electrical and Electronics Engineering</option>
+        <option value="MECH">Mechanical Engineering</option>
+        <option value="CIVIL">Civil Engineering</option>
+        <option value="IT">Information Technology</option>
+        <option value="CHEM">Chemical Engineering</option>
+        <option value="BIOTECH">Biotechnology</option>
+        <option value="AERO">Aeronautical Engineering</option>
+        <option value="AUTO">Automobile Engineering</option>
+        <!-- Add more branches as needed -->
+      </select><br><br>
+      <select name="section" required>
+        <option value="">Select Section</option>
+        <option value="A">Section A</option>
+        <option value="B">Section B</option>
+        <option value="C">Section C</option>
+      </select><br><br>
+      <button class="btn" type="submit">Register</button>
+    </form>
+  </div>
+</body>
+
+</html>

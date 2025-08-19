@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Student Login</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    function validateStudentLogin(event) {
+      event.preventDefault();
+      const roll = document.querySelector('input[name="roll"]').value;
+      const password = document.querySelector('input[name="password"]').value;
+      const section = document.querySelector('select[name="section"]').value;
+      const studentList = JSON.parse(localStorage.getItem('studentList')) || [];
+      const student = studentList.find(s => s.roll === roll && s.password === password && s.section === section);
+      if (student) {
+        // Optionally, store logged-in student info
+        localStorage.setItem('loggedInStudent', JSON.stringify(student));
+        window.location.href = "student_dashboard.html";
+      } else {
+        alert("Invalid credentials. Please try again.");
+      }
+    }
+  </script>
+</head>
+
+<body>
+  <div class="container">
+    <h1>Student Login</h1>
+    <form onsubmit="validateStudentLogin(event)">
+      <input type="text" name="roll" placeholder="Roll Number" required><br><br>
+      <input type="password" name="password" placeholder="Password" required><br><br>
+      <select name="section" required>
+        <option value="">Select Section</option>
+        <option value="A">Section A</option>
+        <option value="B">Section B</option>
+        <option value="C">Section C</option>
+      </select><br><br>
+      <button class="btn" type="submit">Login</button>
+    </form>
+  </div>
+</body>
+
+</html>
